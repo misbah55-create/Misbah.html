@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misbah Dayo — Web &amp; Software Solutions, Shikarpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Spectral+SC:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141d27;
+    --ink-soft:#3a4652;
+    --paper:#ece7dd;
+    --paper-hi:#f7f4ec;
+    --indigo:#2b4570;
+    --rust:#9a3324;
+    --gold:#c1892f;
+    --line: rgba(20,29,39,0.14);
+    --maxw: 1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--rust);
+    font-weight:500;
+  }
+  h1,h2,h3{ font-family:'Spectral', serif; font-weight:600; color:var(--ink); }
+
+  /* ---------- Ajrak-inspired divider (signature element) ---------- */
+  .ajrak-divider{
+    height:14px;
+    width:100%;
+    background:
+      repeating-linear-gradient(135deg,
+        var(--indigo) 0px, var(--indigo) 8px,
+        var(--rust) 8px, var(--rust) 16px,
+        var(--gold) 16px, var(--gold) 24px,
+        var(--ink) 24px, var(--ink) 32px);
+    opacity:0.9;
+  }
+  .ajrak-thin{
+    height:5px;
+    width:100%;
+    background: repeating-linear-gradient(90deg, var(--indigo) 0 10px, var(--gold) 10px 14px, var(--rust) 14px 24px);
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper-hi);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:18px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:'Spectral SC', serif;
+    font-size:1.15rem;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--rust);}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{
+    font-size:0.88rem; font-weight:500; color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--rust);}
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper-hi);
+    padding:9px 16px; border-radius:2px;
+    font-size:0.82rem; font-weight:500;
+    transition:background .15s ease;
+  }
+  .nav-cta:hover{background:var(--rust);}
+  .menu-toggle{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:var(--maxw); margin:0 auto;
+    padding:88px 24px 72px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+    align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.03;
+    margin:18px 0 22px;
+    letter-spacing:-0.01em;
+  }
+  .hero .lede{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:13px 22px;
+    font-size:0.92rem; font-weight:500;
+    border-radius:2px;
+    border:1px solid var(--ink);
+    transition:all .15s ease;
+  }
+  .btn-primary{background:#25D366; border-color:#25D366; color:#0b2410; font-weight:600;}
+  .btn-primary:hover{background:#1ebc59;}
+  .btn-outline{background:transparent; color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--paper-hi);}
+
+  .hero-card{
+    background:var(--ink);
+    color:var(--paper-hi);
+    padding:30px;
+    border-radius:2px;
+    position:relative;
+  }
+  .hero-card .eyebrow{color:var(--gold);}
+  .hero-card dl{margin-top:18px; font-size:0.92rem;}
+  .hero-card dt{color:#9fb0c0; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; margin-top:16px; font-family:'JetBrains Mono', monospace;}
+  .hero-card dd{margin-top:4px; font-weight:500;}
+
+  /* ---------- Section shell ---------- */
+  section{max-width:var(--maxw); margin:0 auto; padding:76px 24px;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.9rem,3.2vw,2.5rem); margin-top:10px;}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 0.9fr 1.3fr; gap:56px;
+  }
+  .about-grid p{color:var(--ink-soft); margin-bottom:16px; max-width:60ch;}
+  .stat-list{border-top:1px solid var(--line);}
+  .stat-row{
+    display:flex; justify-content:space-between; padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace; font-size:0.86rem;
+  }
+  .stat-row span:first-child{color:var(--ink-soft);}
+  .stat-row span:last-child{font-weight:600; color:var(--indigo);}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--paper-hi); padding:32px;
+  }
+  .service-card .num{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    color:var(--rust); margin-bottom:14px; display:block;
+  }
+  .service-card h3{font-size:1.2rem; margin-bottom:10px;}
+  .service-card p{color:var(--ink-soft); font-size:0.94rem;}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:24px;
+  }
+  .project-card{
+    background:var(--paper-hi);
+    border:1px solid var(--line);
+    padding:26px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .project-card:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(20,29,39,0.10);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .project-card h3{font-size:1.15rem;}
+  .project-tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem;
+    color:var(--indigo); border:1px solid var(--indigo);
+    padding:3px 8px; border-radius:2px; white-space:nowrap;
+  }
+  .project-url{
+    font-family:'JetBrains Mono', monospace; font-size:0.82rem;
+    color:var(--ink-soft); word-break:break-all;
+  }
+  .project-link{
+    margin-top:auto; font-size:0.86rem; font-weight:600; color:var(--rust);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .project-link:after{content:"→"; transition:transform .15s ease;}
+  .project-link:hover:after{transform:translateX(3px);}
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{
+    background:var(--ink); color:var(--paper-hi);
+    padding:64px 40px; border-radius:2px;
+    display:grid; grid-template-columns:1.1fr 1fr; gap:48px;
+  }
+  .contact-wrap .eyebrow{color:var(--gold);}
+  .contact-wrap h2{color:var(--paper-hi); margin-top:10px; font-size:clamp(1.8rem,3vw,2.3rem);}
+  .contact-wrap p{color:#c7cfd7; margin-top:14px; max-width:44ch;}
+  .contact-list{margin-top:28px; display:flex; flex-direction:column; gap:18px;}
+  .contact-item{display:flex; gap:14px; align-items:flex-start;}
+  .contact-item .label{
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.1em; color:#9fb0c0;
+    width:84px; flex-shrink:0; padding-top:3px;
+  }
+  .contact-item .value{font-size:1rem; font-weight:500;}
+  .contact-actions{display:flex; flex-direction:column; gap:14px; justify-content:center;}
+  .whatsapp-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:#25D366; color:#0b2410; font-weight:700;
+    padding:18px 24px; border-radius:2px; font-size:1.02rem;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .whatsapp-btn:hover{background:#1ebc59; transform:translateY(-2px);}
+  .call-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    border:1px solid #3a4652; color:var(--paper-hi);
+    padding:16px 24px; border-radius:2px; font-size:0.95rem; font-weight:500;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .call-btn:hover{border-color:var(--gold); background:rgba(193,137,47,0.08);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 24px;
+  }
+  .footer-inner{
+    max-width:var(--maxw); margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.82rem; color:var(--ink-soft);
+    flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .hero{grid-template-columns:1fr; padding-top:56px;}
+    .about-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr; padding:40px 24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">Misbah <span>Dayo</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923171368177?text=Hello%20Misbah%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Message on WhatsApp</a>
+  </div>
+</header>
+
+<div class="ajrak-divider"></div>
+
+<section class="hero" id="top">
+  <div>
+    <span class="eyebrow">Web &amp; Software Development — Shikarpur, Sindh</span>
+    <h1>Building reliable web&nbsp;solutions for growing businesses.</h1>
+    <p class="lede">Misbah Dayo designs and builds websites, web applications, and custom software solutions — from first concept to a product clients can run their business on.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/923171368177?text=Hello%20Misbah%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+        WhatsApp: 0317 1368177
+      </a>
+      <a class="btn btn-outline" href="#projects">View projects</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <span class="eyebrow">At a glance</span>
+    <dl>
+      <dt>Based in</dt>
+      <dd>Shikarpur, Sindh, Pakistan</dd>
+      <dt>Focus</dt>
+      <dd>Websites, web apps &amp; custom software</dd>
+      <dt>Delivered projects</dt>
+      <dd>DTC Solution, Merik Solutions, Zeesoft &amp; more</dd>
+      <dt>Available for</dt>
+      <dd>New projects &amp; ongoing support</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="ajrak-thin"></div>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="section-head" style="margin-bottom:0;">
+      <span class="eyebrow">About</span>
+      <h2>A developer who builds for the long run.</h2>
+    </div>
+    <div>
+      <p>Misbah Dayo is a web developer and software solutions provider based in Shikarpur, Sindh, working with businesses and individuals who need a dependable online presence — not just a website, but a system that holds up over time.</p>
+      <p>The work spans full site builds, business web applications, and ongoing technical support, with an emphasis on clean structure, fast-loading pages, and interfaces that are straightforward for real users to navigate. Recent work includes solutions for DTC Solution, Merik Solutions, and Zeesoft, alongside personal and client-facing sites built from the ground up.</p>
+      <p>Every engagement starts with understanding what the client's business actually needs, then matching the build to that — no unnecessary complexity, no templates stretched past their purpose.</p>
+      <div class="stat-list">
+        <div class="stat-row"><span>Location</span><span>Shikarpur, Sindh, Pakistan</span></div>
+        <div class="stat-row"><span>Core stack</span><span>Web &amp; software development</span></div>
+        <div class="stat-row"><span>Engagement</span><span>Project-based &amp; retainer support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <span class="eyebrow">Services</span>
+    <h2>What Misbah builds.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="num">01</span>
+      <h3>Website Design &amp; Development</h3>
+      <p>Custom business, portfolio, and organisational websites built from scratch — responsive, fast, and structured around what visitors actually need to find.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">02</span>
+      <h3>Web Applications &amp; Custom Software</h3>
+      <p>Software solutions tailored to a specific business process, replacing spreadsheets and manual work with a system built for the task.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">03</span>
+      <h3>Maintenance &amp; Support</h3>
+      <p>Ongoing updates, fixes, and improvements for existing sites and applications, so a project keeps running well after launch.</p>
+    </div>
+    <div class="service-card">
+      <span class="num">04</span>
+      <h3>Technical Consultation</h3>
+      <p>Guidance on the right approach, platform, and structure for a new project before any code is written — avoiding costly rebuilds later.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="eyebrow">Selected projects</span>
+    <h2>Recent work.</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-top">
+        <h3>DTC Solution</h3>
+        <span class="project-tag">Website</span>
+      </div>
+      <span class="project-url">dtc-solution.vercel.app</span>
+      <a class="project-link" href="https://dtc-solution.vercel.app/" target="_blank" rel="noopener">Visit site</a>
+    </div>
+    <div class="project-card">
+      <div class="project-top">
+        <h3>Merik Solutions</h3>
+        <span class="project-tag">Business site</span>
+      </div>
+      <span class="project-url">meriksolutions.biz</span>
+      <a class="project-link" href="https://meriksolutions.biz" target="_blank" rel="noopener">Visit site</a>
+    </div>
+    <div class="project-card">
+      <div class="project-top">
+        <h3>Zeesoft</h3>
+        <span class="project-tag">Web project</span>
+      </div>
+      <span class="project-url">misbah55-create.github.io/Zeesoft</span>
+      <a class="project-link" href="https://misbah55-create.github.io/Zeesoft/" target="_blank" rel="noopener">Visit site</a>
+    </div>
+    <div class="project-card">
+      <div class="project-top">
+        <h3>STL Website</h3>
+        <span class="project-tag">Portfolio</span>
+      </div>
+      <span class="project-url">misbah55-create.github.io/Mywebsite</span>
+      <a class="project-link" href="https://misbah55-create.github.io/Mywebsite/" target="_blank" rel="noopener">Visit site</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2>Start a project.</h2>
+      <p>Available for new website builds, web applications, and ongoing support work. The fastest way to reach out is WhatsApp — expect a reply the same day.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="label">Phone</span>
+          <span class="value">0317 1368177</span>
+        </div>
+        <div class="contact-item">
+          <span class="label">WhatsApp</span>
+          <span class="value">+92 317 1368177</span>
+        </div>
+        <div class="contact-item">
+          <span class="label">Address</span>
+          <span class="value">Shikarpur, Sindh, Pakistan</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a class="whatsapp-btn" href="https://wa.me/923171368177?text=Hello%20Misbah%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+        Chat on WhatsApp
+      </a>
+      <a class="call-btn" href="tel:+923171368177">
+        Call 0317 1368177
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ajrak-thin"></div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Misbah Dayo. Shikarpur, Sindh, Pakistan.</span>
+    <span>Web &amp; Software Solutions</span>
+  </div>
+</footer>
+
+</body>
+</html>
